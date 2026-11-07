@@ -1,0 +1,20 @@
+{
+    "name": "school-messaging",
+    "version": "0.1.0",
+    "kernel": "^1.19.0",
+    "solves": "school.messaging",
+    "type": "module",
+    "requires": [
+        "database.management",
+        "school.people"
+    ],
+    "exposes": [
+        "Plugins\\SchoolMessaging\\API\\Contracts\\SchoolMessagingContract"
+    ],
+    "routes": [],
+    "emits": [],
+    "listens": [],
+    "files": [],
+    "documentation": "Internal messaging between staff, teachers and families, plus the finance chat and its reports.",
+    "config": []
+}
