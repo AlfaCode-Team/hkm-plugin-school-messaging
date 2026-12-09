@@ -1,0 +1,10 @@
+{
+  "alias": "@school-messaging",
+  "entry": "index.ts",
+  "framework": "react",
+  "surfaces": {
+    "admin": "admin/Pages",
+    "teacher": "teacher/Pages"
+  },
+  "dependencies": {}
+}

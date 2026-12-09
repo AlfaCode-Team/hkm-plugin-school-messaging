@@ -1,0 +1,37 @@
+{
+    "component": "Messaging/Threads",
+    "url": "/messaging/inbox",
+    "version": "test",
+    "props": {
+        "state": "ok",
+        "base": "/messaging/inbox",
+        "unread_total": 3,
+        "threads": [
+            {
+                "address": "P_689ec97ace23c",
+                "party": "family",
+                "name": "Mme Parent",
+                "unread": 1,
+                "last_message_at": "2026-11-12 16:20:00"
+            },
+            {
+                "address": "T_12",
+                "party": "teacher",
+                "name": "M. Teacher",
+                "unread": 2,
+                "last_message_at": "2026-11-11 09:00:00"
+            },
+            {
+                "address": "C_44",
+                "party": "comptable",
+                "name": "Awa Comptable",
+                "unread": 0,
+                "last_message_at": "2026-11-10 08:45:00"
+            }
+        ],
+        "page": 1,
+        "per_page": 25,
+        "total": 3,
+        "pages": 1
+    }
+}

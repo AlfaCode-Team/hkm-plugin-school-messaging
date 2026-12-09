@@ -1,0 +1,11 @@
+{
+    "component": "Messaging/Thread",
+    "url": "/messaging/inbox/T_12",
+    "version": "test",
+    "props": {
+        "base": "/messaging/inbox",
+        "peer": "T_12",
+        "state": "unavailable",
+        "message": "Le répertoire des destinataires (school.people) n’est pas branché sur ce projet."
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "component": "Messaging/Thread",
+    "url": "/messaging/inbox/T_12",
+    "version": "test",
+    "props": {
+        "state": "ok",
+        "base": "/messaging/inbox",
+        "peer": "T_12",
+        "messages": [
+            {
+                "id": 1,
+                "type": "received",
+                "text": "Bonjour, la sortie de vendredi est confirmée.",
+                "sent_at": "2026-11-11 09:00:00"
+            },
+            {
+                "id": 2,
+                "type": "sent",
+                "text": "Bonjour <img src=x onerror=\"alert(1)\"> — test d’échappement",
+                "sent_at": "2026-11-11 09:00:00"
+            },
+            {
+                "id": 3,
+                "type": "received",
+                "text": "Merci, je prépare la liste des élèves.",
+                "sent_at": "2026-11-11 09:00:00"
+            }
+        ]
+    }
+}

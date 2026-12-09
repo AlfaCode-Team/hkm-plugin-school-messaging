@@ -11,10 +11,145 @@
     "exposes": [
         "Plugins\\SchoolMessaging\\API\\Contracts\\SchoolMessagingContract"
     ],
-    "routes": [],
+    "//": "routePrefix and routeFilters moved DOWN into groups. A module-wide routePrefix is the root scope every group concatenates onto, so the Pageflow pages would compile to /api/messaging/messaging/…. The JSON API and the pages are separate groups; the pages carry requires http.pageflow, which keeps Pageflow out of the JSON API's dependency graph. See the bulletin and attendance modules for the same move.",
     "emits": [],
     "listens": [],
     "files": [],
-    "documentation": "Internal messaging between staff, teachers and families, plus the finance chat and its reports.",
-    "config": []
+    "documentation": "Internal messaging between staff, teachers and families, the notification hook that follows a message, and the finance chat between the comptable and the Direction: PIN gate, immutable report snapshots, dépense cards.",
+    "config": [],
+    "groups": [
+        {
+            "prefix": "/api/messaging",
+            "filters": [
+                "auth"
+            ],
+            "routes": [
+                {
+                    "method": "POST",
+                    "path": "/messages",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessageController@send",
+                    "name": "messaging.send"
+                },
+                {
+                    "method": "GET",
+                    "path": "/conversations/{peer:segment}/messages",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessageController@conversation",
+                    "name": "messaging.conversation"
+                },
+                {
+                    "method": "POST",
+                    "path": "/conversations/{peer:segment}/read",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessageController@markRead",
+                    "name": "messaging.read"
+                },
+                {
+                    "method": "GET",
+                    "path": "/unread",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessageController@unread",
+                    "name": "messaging.unread"
+                },
+                {
+                    "method": "GET",
+                    "path": "/threads",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessageController@threads",
+                    "name": "messaging.threads"
+                },
+                {
+                    "method": "GET",
+                    "path": "/recipients",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessageController@recipients",
+                    "name": "messaging.recipients"
+                },
+                {
+                    "method": "POST",
+                    "path": "/notify/{receiver:segment}",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessageController@notify",
+                    "name": "messaging.notify"
+                },
+                {
+                    "method": "GET",
+                    "path": "/data-quality",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessageController@dataQuality",
+                    "name": "messaging.data_quality"
+                },
+                {
+                    "method": "POST",
+                    "path": "/finance/unlock",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\FinanceChatController@unlock",
+                    "name": "messaging.finance.unlock"
+                },
+                {
+                    "method": "POST",
+                    "path": "/finance/reports",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\FinanceChatController@generateReport",
+                    "name": "messaging.finance.reports.generate"
+                },
+                {
+                    "method": "GET",
+                    "path": "/finance/reports/{id:segment}",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\FinanceChatController@report",
+                    "name": "messaging.finance.reports.show"
+                },
+                {
+                    "method": "GET",
+                    "path": "/finance/expenses/{id:segment}",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\FinanceChatController@expense",
+                    "name": "messaging.finance.expenses.show"
+                },
+                {
+                    "method": "POST",
+                    "path": "/finance/token",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\FinanceChatController@token",
+                    "name": "messaging.finance.token"
+                },
+                {
+                    "method": "POST",
+                    "path": "/finance/expenses/{id:segment}/card",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\FinanceChatController@postCard",
+                    "name": "messaging.finance.expenses.card"
+                },
+                {
+                    "method": "POST",
+                    "path": "/finance/expenses/{id:segment}/decision",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\FinanceChatController@decide",
+                    "name": "messaging.finance.expenses.decide"
+                }
+            ]
+        },
+        {
+            "prefix": "/messaging",
+            "filters": [
+                "auth"
+            ],
+            "requires": [
+                "http.pageflow"
+            ],
+            "routes": [
+                {
+                    "method": "GET",
+                    "path": "/inbox",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessagingFlowController@threads",
+                    "name": "messaging.page.threads"
+                },
+                {
+                    "method": "GET",
+                    "path": "/inbox/{peer:segment}",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessagingFlowController@thread",
+                    "name": "messaging.page.thread"
+                },
+                {
+                    "method": "GET",
+                    "path": "/teacher/inbox",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessagingFlowController@teacherThreads",
+                    "name": "messaging.page.teacher.threads"
+                },
+                {
+                    "method": "GET",
+                    "path": "/teacher/inbox/{peer:segment}",
+                    "handler": "Plugins\\SchoolMessaging\\Infrastructure\\Http\\Controllers\\MessagingFlowController@teacherThread",
+                    "name": "messaging.page.teacher.thread"
+                }
+            ]
+        }
+    ]
 }
